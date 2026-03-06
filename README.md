@@ -1,11 +1,11 @@
-# 🧠 Small Language Model (SLM) — From Scratch
+# Small Language Model (SLM) — From Scratch
 
 A fully functional, minimal Small Language Model built from scratch in pure PyTorch.
 No magic frameworks — just clear, readable code so you can see exactly how it works.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 slm_project/
@@ -47,7 +47,7 @@ conda install --file requirements.txt
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Train on built-in sample text (Shakespeare)
 
@@ -81,7 +81,7 @@ python generate.py --prompt "The meaning of life" --temp 0.3
 
 ---
 
-## 🎛️ Training Options
+##  Training Options
 
 ```
 --data         Path to your .txt training file
@@ -115,7 +115,7 @@ python train.py --d_model 256 --n_layers 6 (default)
 Full quality
 python train.py --d_model 512 --n_layers 12 --batch_size 64
 
-## 🏗️ Architecture Overview
+##  Architecture Overview
 
 ```
 Input Token IDs  (B, T)
@@ -148,7 +148,7 @@ Token Embedding  +  Positional Embedding
 
 ---
 
-## 📊 Model Size Guide
+##  Model Size Guide
 
 | Config               | Params | GPU Needed  | Train Time |
 |----------------------|--------|-------------|------------|
@@ -159,7 +159,7 @@ Token Embedding  +  Positional Embedding
 
 ---
 
-## 💡 Tips for Custom Domain SLMs
+##  Tips for Custom Domain SLMs
 
 ### Coding assistant
 
@@ -198,7 +198,7 @@ python train.py --data data/stories.txt --epochs 20
 
 ---
 
-## 📚 Learn More
+##  Learn More
 
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) — Original transformer paper
 - [Andrej Karpathy's nanoGPT](https://github.com/karpathy/nanoGPT) — Minimalist GPT
@@ -207,7 +207,7 @@ python train.py --data data/stories.txt --epochs 20
 
 ---
 
-## 🧪 Experiment Ideas
+##  Experiment Ideas
 
 1. **Change the dataset** — train on code, song lyrics, recipes, etc.
 2. **Scale up** — increase `d_model` and `n_layers` to see quality improve
@@ -216,8 +216,3 @@ python train.py --data data/stories.txt --epochs 20
 5. **Swap tokenizer** — replace CharTokenizer with HuggingFace's BPE tokenizer
 
 ---
-
-Happy training! 🎉
-
-/opt/homebrew/Caskroom/miniconda/base/envs/pytorch_env/bin/python3 train.py --d_model 512 --n_layers 12 --batch_size 64
---data_dir data/
