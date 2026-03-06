@@ -1,0 +1,19 @@
+tokenizers
+datasets
+numpy
+tqdm
+pytorch 
+torchvision 
+torchaudio
+
+
+# PDF extraction (install at least one)
+# pymupdf         # pip install pymupdf  ← recommended (fastest)
+# pdfplumber>=0.10.0     # alternative
+# pypdf>=3.0.0           # lightweight alternative
+
+# YAML support
+PyYAML
+
+
+
