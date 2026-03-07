@@ -21,13 +21,13 @@ from dataclasses import dataclass
 @dataclass
 class SLMConfig:
     """Hyperparameters for the Small Language Model."""
-    vocab_size: int = 256  # Set after tokenizer is trained
-    d_model: int = 256  # Embedding / hidden dimension
-    n_heads: int = 8  # Number of attention heads
-    n_layers: int = 6  # Number of transformer blocks
-    max_seq_len: int = 256  # Maximum context length
-    dropout: float = 0.1  # Dropout probability
-    ffn_mult: int = 4  # FFN hidden dim = ffn_mult * d_model
+    vocab_size: int = 256          # Set after tokenizer is trained
+    d_model: int = 256             # Embedding / hidden dimension
+    n_heads: int = 8               # Number of attention heads
+    n_layers: int = 6              # Number of transformer blocks
+    max_seq_len: int = 256         # Maximum context length
+    dropout: float = 0.1           # Dropout probability
+    ffn_mult: int = 4              # FFN hidden dim = ffn_mult * d_model
 
     def __post_init__(self):
         assert self.d_model % self.n_heads == 0, "d_model must be divisible by n_heads"
@@ -100,7 +100,7 @@ class CausalSelfAttention(nn.Module):
         # Scaled dot-product attention
         scale = math.sqrt(self.head_dim)
         scores = torch.matmul(q, k.transpose(-2, -1)) / scale  # (B, n_heads, T, T)
-        scores = scores + self.causal_mask[:T, :T]  # apply causal mask
+        scores = scores + self.causal_mask[:T, :T]              # apply causal mask
         weights = F.softmax(scores, dim=-1)
         weights = self.attn_drop(weights)
 
@@ -142,8 +142,8 @@ class TransformerBlock(nn.Module):
         self.ffn = FeedForward(config)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        x = x + self.attn(self.norm1(x))  # attention with residual
-        x = x + self.ffn(self.norm2(x))  # FFN with residual
+        x = x + self.attn(self.norm1(x))   # attention with residual
+        x = x + self.ffn(self.norm2(x))    # FFN with residual
         return x
 
 
@@ -217,12 +217,12 @@ class SmallLanguageModel(nn.Module):
 
     @torch.no_grad()
     def generate(
-            self,
-            input_ids: torch.Tensor,
-            max_new_tokens: int = 200,
-            temperature: float = 0.8,
-            top_k: int = 50,
-            eos_id: int = None,
+        self,
+        input_ids: torch.Tensor,
+        max_new_tokens: int = 200,
+        temperature: float = 0.8,
+        top_k: int = 50,
+        eos_id: int = None,
     ) -> torch.Tensor:
         """
         Auto-regressively generate tokens given a prompt.

@@ -12,11 +12,13 @@ Run `python train.py --help` for all options.
 """
 
 import argparse
+import torch
+
 from pathlib import Path
 
-from dataset import prepare_data, load_text, get_sample_text
-from model import SmallLanguageModel, SLMConfig
 from tokenizer import CharTokenizer
+from model import SmallLanguageModel, SLMConfig
+from dataset import prepare_data, load_text, get_sample_text
 from trainer import Trainer, TrainConfig
 
 
@@ -26,11 +28,11 @@ def parse_args():
     # Data source (pick one)
     data_group = parser.add_mutually_exclusive_group()
     data_group.add_argument("--data", type=str, default=None,
-                            help="Path to a pre-prepared .txt training file")
+                        help="Path to a pre-prepared .txt training file")
     data_group.add_argument("--data_dir", type=str, default=None,
-                            help="Directory to scan for training files (PDF, Java, YAML, JSON...)")
+                        help="Directory to scan for training files (PDF, Java, YAML, JSON...)")
     data_group.add_argument("--data_files", nargs="+", default=None,
-                            help="Specific files to ingest (any supported format)")
+                        help="Specific files to ingest (any supported format)")
 
     parser.add_argument("--ext", nargs="+", default=None,
                         help="Extensions to include with --data_dir e.g. --ext .java .yaml .json")
@@ -84,9 +86,9 @@ def load_training_text(args) -> str:
 def main():
     args = parse_args()
 
-    print("\n" + "=" * 60)
+    print("\n" + "="*60)
     print("        Small Language Model — Training")
-    print("=" * 60 + "\n")
+    print("="*60 + "\n")
 
     # 1. Load text
     text = load_training_text(args)

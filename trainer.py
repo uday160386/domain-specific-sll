@@ -37,8 +37,8 @@ class TrainConfig:
     warmup_steps: int = 100
 
     # Evaluation & Checkpointing
-    eval_every: int = 200  # evaluate every N steps
-    save_every: int = 500  # save checkpoint every N steps
+    eval_every: int = 200         # evaluate every N steps
+    save_every: int = 500         # save checkpoint every N steps
     checkpoint_dir: str = "checkpoints"
     log_dir: str = "logs"
 
@@ -47,7 +47,7 @@ class TrainConfig:
     val_split: float = 0.1
 
     # Generation (during training)
-    generate_every: int = 400  # show a sample generation every N steps
+    generate_every: int = 400     # show a sample generation every N steps
     generate_prompt: str = "To be"
     generate_tokens: int = 150
 
@@ -72,12 +72,12 @@ def cosine_lr_schedule(step: int, warmup_steps: int, max_steps: int, max_lr: flo
 
 class Trainer:
     def __init__(
-            self,
-            model: SmallLanguageModel,
-            train_loader: DataLoader,
-            val_loader: DataLoader,
-            train_config: TrainConfig,
-            tokenizer=None,
+        self,
+        model: SmallLanguageModel,
+        train_loader: DataLoader,
+        val_loader: DataLoader,
+        train_config: TrainConfig,
+        tokenizer=None,
     ):
         self.model = model
         self.train_loader = train_loader
@@ -85,13 +85,7 @@ class Trainer:
         self.cfg = train_config
         self.tokenizer = tokenizer
 
-        if torch.cuda.is_available():
-            self.device = torch.device("cuda")
-        elif torch.backends.mps.is_available():
-            self.device = torch.device("mps")
-        else:
-            self.device = torch.device("cpu")
-
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         print(f"[Trainer] Using device: {self.device}")
         self.model.to(self.device)
 
@@ -122,13 +116,13 @@ class Trainer:
     def train(self) -> None:
         """Run the full training loop."""
         total_steps = len(self.train_loader) * self.cfg.max_epochs
-        print(f"\n{'=' * 60}")
+        print(f"\n{'='*60}")
         print(f"  Starting Training")
         print(f"  Epochs       : {self.cfg.max_epochs}")
         print(f"  Total steps  : {total_steps:,}")
         print(f"  Batch size   : {self.cfg.batch_size}")
         print(f"  Seq length   : {self.cfg.seq_len}")
-        print(f"{'=' * 60}\n")
+        print(f"{'='*60}\n")
 
         t_start = time.time()
 
@@ -196,10 +190,10 @@ class Trainer:
         self.save_checkpoint("final_model.pt")
         self._save_loss_log()
         total_time = time.time() - t_start
-        print(f"\n{'=' * 60}")
+        print(f"\n{'='*60}")
         print(f"  Training complete! Total time: {total_time:.0f}s")
         print(f"  Best val loss: {self.best_val_loss:.4f}")
-        print(f"{'=' * 60}\n")
+        print(f"{'='*60}\n")
 
     @torch.no_grad()
     def evaluate(self) -> float:
@@ -255,9 +249,9 @@ class Trainer:
         )
         generated = self.tokenizer.decode(output_ids[0].tolist())
         print(f"\n  ✨ Sample @ step {self.global_step}:")
-        print(f"  {'-' * 50}")
+        print(f"  {'-'*50}")
         print(f"  {generated[:300]}")
-        print(f"  {'-' * 50}\n")
+        print(f"  {'-'*50}\n")
 
     def _save_loss_log(self) -> None:
         """Save loss history to JSON."""

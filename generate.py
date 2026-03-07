@@ -41,13 +41,13 @@ def load_model_and_tokenizer(checkpoint_path: str, tokenizer_path: str, device: 
 
 
 def generate_text(
-        model: SmallLanguageModel,
-        tokenizer: CharTokenizer,
-        prompt: str,
-        max_new_tokens: int,
-        temperature: float,
-        top_k: int,
-        device: torch.device,
+    model: SmallLanguageModel,
+    tokenizer: CharTokenizer,
+    prompt: str,
+    max_new_tokens: int,
+    temperature: float,
+    top_k: int,
+    device: torch.device,
 ) -> str:
     """Generate text from a prompt."""
     prompt_ids = tokenizer.encode(prompt, add_bos=False)
@@ -71,10 +71,10 @@ def generate_text(
 
 def interactive_mode(model, tokenizer, args, device):
     """Run an interactive generation loop."""
-    print("\n" + "=" * 60)
+    print("\n" + "="*60)
     print("  Small Language Model — Interactive Generation")
     print("  Type your prompt and press Enter. Ctrl+C to quit.")
-    print("=" * 60 + "\n")
+    print("="*60 + "\n")
 
     while True:
         try:
@@ -118,13 +118,7 @@ def parse_args():
 
 def main():
     args = parse_args()
-    if torch.cuda.is_available():
-        device = torch.device("cuda")
-    elif torch.backends.mps.is_available():
-        device = torch.device("mps")
-    else:
-        device = torch.device("cpu")
-
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"[Generate] Device: {device}")
 
     # Check files exist
@@ -142,7 +136,7 @@ def main():
         # Single generation mode
         for i in range(args.n):
             if args.n > 1:
-                print(f"\n--- Sample {i + 1} ---")
+                print(f"\n--- Sample {i+1} ---")
             result = generate_text(
                 model, tokenizer, args.prompt,
                 max_new_tokens=args.max_tokens,

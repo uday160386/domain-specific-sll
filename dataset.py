@@ -30,9 +30,9 @@ class TextDataset(Dataset):
         return self.n_samples
 
     def __getitem__(self, idx: int):
-        chunk = self.data[idx: idx + self.seq_len + 1]
-        x = chunk[:-1]  # input tokens
-        y = chunk[1:]  # target tokens (shifted by 1)
+        chunk = self.data[idx : idx + self.seq_len + 1]
+        x = chunk[:-1]   # input tokens
+        y = chunk[1:]    # target tokens (shifted by 1)
         return x, y
 
 
@@ -47,12 +47,12 @@ def load_text(path: str) -> str:
 
 
 def prepare_data(
-        text: str,
-        tokenizer: CharTokenizer,
-        seq_len: int,
-        val_split: float = 0.1,
-        batch_size: int = 32,
-        num_workers: int = 0,
+    text: str,
+    tokenizer: CharTokenizer,
+    seq_len: int,
+    val_split: float = 0.1,
+    batch_size: int = 32,
+    num_workers: int = 0,
 ) -> tuple[DataLoader, DataLoader]:
     """
     Tokenize text and return train/val DataLoaders.
