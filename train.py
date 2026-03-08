@@ -15,7 +15,7 @@ import argparse
 import torch
 
 from pathlib import Path
-
+from data_ingestion import DataIngestionPipeline
 from tokenizer import CharTokenizer
 from model import SmallLanguageModel, SLMConfig
 from dataset import prepare_data, load_text, get_sample_text
@@ -58,7 +58,7 @@ def load_training_text(args) -> str:
         return load_text(args.data)
 
     if args.data_dir or args.data_files:
-        from data_ingestion import DataIngestionPipeline
+        
         pipeline = DataIngestionPipeline()
 
         if args.data_dir:
