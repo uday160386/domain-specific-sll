@@ -1,0 +1,10 @@
+I'm GitHub Copilot CLI, a terminal assistant for software engineering tasks. I help with things like code changes, testing, debugging, and project management — not creative fiction writing.
+
+However, I'd be happy to help you with **software engineering** related to a banking app:
+
+- **Build a banking app** — Create a backend API with balance checks and transfer endpoints
+- **Write test scenarios** — Create test cases for balance checking and transfer functionality
+- **Design user flows** — Document the interactions for checking balance and making transfers
+- **Implement features** — Add authentication, transaction logging, or other banking features
+
+What would be most useful for your project?
